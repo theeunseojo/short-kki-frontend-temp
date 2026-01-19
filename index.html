@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>숏끼 - 맛있는 레시피 숏츠</title>
+    <meta name="description" content="숏끼에서 빠르고 쉬운 레시피 숏츠를 만나보세요. 30초 안에 배우는 맛있는 요리!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- 홈 화면 (큐레이션) -->
+        <div class="page home-page active" id="homePage">
+            <!-- 상단 헤더 -->
+            <header class="header header-home">
+                <div class="logo">
+                    <span class="logo-icon">🍳</span>
+                    <span class="logo-text">숏끼</span>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn notification-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                        <span class="notification-dot"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 검색창 -->
+            <div class="search-container">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                    <input type="text" placeholder="오늘 뭐 먹지? 레시피 검색" id="searchInput">
+                    <button class="voice-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                            <line x1="12" y1="19" x2="12" y2="23" />
+                            <line x1="8" y1="23" x2="16" y2="23" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-tags">
+                    <span class="search-tag">🔥 트렌딩</span>
+                    <span class="search-tag">⏱️ 5분요리</span>
+                    <span class="search-tag">🥗 다이어트</span>
+                    <span class="search-tag">🍜 야식</span>
+                </div>
+            </div>
+
+            <!-- 큐레이션 컨텐츠 -->
+            <main class="curation-content" id="curationContent">
+                <!-- 히어로 배너 -->
+                <section class="hero-banner">
+                    <div class="hero-slide active"
+                        style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80')">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <span class="hero-badge">🎯 이번 주 추천</span>
+                            <h1 class="hero-title">겨울철 따뜻한<br>원팟 파스타 레시피</h1>
+                            <p class="hero-subtitle">추운 날씨에 딱! 냄비 하나로 완성</p>
+                            <button class="hero-btn">지금 보기</button>
+                        </div>
+                    </div>
+                    <div class="hero-indicators">
+                        <span class="indicator active"></span>
+                        <span class="indicator"></span>
+                        <span class="indicator"></span>
+                    </div>
+                </section>
+
+                <!-- 퀵 카테고리 -->
+                <section class="quick-categories">
+                    <div class="category-item">
+                        <div class="category-icon">🍳</div>
+                        <span>한식</span>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">🍝</div>
+                        <span>양식</span>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">🍜</div>
+                        <span>중식</span>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">🍣</div>
+                        <span>일식</span>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">🧁</div>
+                        <span>디저트</span>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">🥗</div>
+                        <span>샐러드</span>
+                    </div>
+                </section>
+
+                <!-- 큐레이션 섹션들 -->
+                <section class="curation-section" data-section="trending">
+                    <div class="section-header">
+                        <div class="section-title-wrap">
+                            <h2 class="section-title">🔥 지금 뜨는 레시피</h2>
+                            <p class="section-subtitle">실시간 인기 TOP 10</p>
+                        </div>
+                        <button class="see-all-btn">전체보기</button>
+                    </div>
+                    <div class="horizontal-scroll" id="trendingScroll">
+                        <!-- 동적으로 추가됨 -->
+                    </div>
+                </section>
+
+                <section class="curation-section" data-section="quick">
+                    <div class="section-header">
+                        <div class="section-title-wrap">
+                            <h2 class="section-title">⏱️ 5분 완성 레시피</h2>
+                            <p class="section-subtitle">바쁜 당신을 위한 초간단 요리</p>
+                        </div>
+                        <button class="see-all-btn">전체보기</button>
+                    </div>
+                    <div class="horizontal-scroll" id="quickScroll">
+                        <!-- 동적으로 추가됨 -->
+                    </div>
+                </section>
+
+                <section class="curation-section" data-section="chefs">
+                    <div class="section-header">
+                        <div class="section-title-wrap">
+                            <h2 class="section-title">👨‍🍳 인기 셰프</h2>
+                            <p class="section-subtitle">팔로우하면 레시피가 보여요</p>
+                        </div>
+                        <button class="see-all-btn">전체보기</button>
+                    </div>
+                    <div class="horizontal-scroll chefs-scroll" id="chefsScroll">
+                        <!-- 동적으로 추가됨 -->
+                    </div>
+                </section>
+
+                <section class="curation-section" data-section="korean">
+                    <div class="section-header">
+                        <div class="section-title-wrap">
+                            <h2 class="section-title">🍲 오늘의 한식</h2>
+                            <p class="section-subtitle">엄마 손맛이 그리울 때</p>
+                        </div>
+                        <button class="see-all-btn">전체보기</button>
+                    </div>
+                    <div class="horizontal-scroll" id="koreanScroll">
+                        <!-- 동적으로 추가됨 -->
+                    </div>
+                </section>
+
+                <section class="curation-section" data-section="dessert">
+                    <div class="section-header">
+                        <div class="section-title-wrap">
+                            <h2 class="section-title">🧁 달콤한 디저트</h2>
+                            <p class="section-subtitle">홈카페 레시피 모음</p>
+                        </div>
+                        <button class="see-all-btn">전체보기</button>
+                    </div>
+                    <div class="horizontal-scroll" id="dessertScroll">
+                        <!-- 동적으로 추가됨 -->
+                    </div>
+                </section>
+
+                <section class="curation-section" data-section="vegan">
+                    <div class="section-header">
+                        <div class="section-title-wrap">
+                            <h2 class="section-title">🌿 건강한 비건</h2>
+                            <p class="section-subtitle">채식도 맛있게!</p>
+                        </div>
+                        <button class="see-all-btn">전체보기</button>
+                    </div>
+                    <div class="horizontal-scroll" id="veganScroll">
+                        <!-- 동적으로 추가됨 -->
+                    </div>
+                </section>
+
+                <!-- 하단 여백 -->
+                <div class="bottom-spacer"></div>
+            </main>
+        </div>
+
+        <!-- 숏츠 화면 -->
+        <div class="page shorts-page" id="shortsPage">
+            <header class="header">
+                <button class="icon-btn back-btn" id="backToHome">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon">🍳</span>
+                    <span class="logo-text">숏끼</span>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn notification-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <nav class="category-tabs">
+                <button class="tab active" data-category="all">전체</button>
+                <button class="tab" data-category="quick">초간단</button>
+                <button class="tab" data-category="korean">한식</button>
+                <button class="tab" data-category="western">양식</button>
+                <button class="tab" data-category="dessert">디저트</button>
+                <button class="tab" data-category="vegan">비건</button>
+            </nav>
+
+            <main class="shorts-container" id="shortsContainer">
+                <!-- 숏츠 카드들이 여기에 동적으로 추가됨 -->
+            </main>
+        </div>
+
+        <!-- 하단 네비게이션 -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-page="home">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span>홈</span>
+            </button>
+            <button class="nav-item" data-page="shorts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="6" y="3" width="12" height="18" rx="2" />
+                    <path d="M10 12l4-2.5v5L10 12z" fill="currentColor" />
+                </svg>
+                <span>숏츠</span>
+            </button>
+            <button class="nav-item create-btn" data-page="create">
+                <div class="create-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                </div>
+            </button>
+            <button class="nav-item" data-page="saved">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+                <span>저장됨</span>
+            </button>
+            <button class="nav-item" data-page="profile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span>프로필</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
